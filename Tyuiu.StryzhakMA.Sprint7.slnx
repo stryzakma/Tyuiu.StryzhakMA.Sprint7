@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/Project.V8/">
+    <Project Path="Tyuiu.StryzhakMA.Sprint7.Project.V8.Lib/Tyuiu.StryzhakMA.Sprint7.Project.V8.Lib.csproj" Id="d3a15bd9-c3ba-48ec-8490-e573791a25d7" />
+    <Project Path="Tyuiu.StryzhakMA.Sprint7.Project.V8.Test/Tyuiu.StryzhakMA.Sprint7.Project.V8.Test.csproj" />
+  </Folder>
+</Solution>
