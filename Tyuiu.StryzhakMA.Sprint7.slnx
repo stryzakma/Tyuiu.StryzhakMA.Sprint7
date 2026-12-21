@@ -2,5 +2,6 @@
   <Folder Name="/Project.V8/">
     <Project Path="Tyuiu.StryzhakMA.Sprint7.Project.V8.Lib/Tyuiu.StryzhakMA.Sprint7.Project.V8.Lib.csproj" Id="d3a15bd9-c3ba-48ec-8490-e573791a25d7" />
     <Project Path="Tyuiu.StryzhakMA.Sprint7.Project.V8.Test/Tyuiu.StryzhakMA.Sprint7.Project.V8.Test.csproj" />
+    <Project Path="Tyuiu.StryzhakMA.Sprint7.Project.V8/Tyuiu.StryzhakMA.Sprint7.Project.V8.csproj" Id="051431e6-9f09-468c-8861-41c012a2ad7e" />
   </Folder>
 </Solution>
