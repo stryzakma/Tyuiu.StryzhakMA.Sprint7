@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
@@ -60,6 +61,35 @@
             chartData_SMA = new System.Windows.Forms.DataVisualization.Charting.Chart();
             openFileDialog1 = new OpenFileDialog();
             saveFileDialog1 = new SaveFileDialog();
+            groupBox4 = new GroupBox();
+            buttonAdd_SMA = new Button();
+            buttonUpdate_SMA = new Button();
+            buttonDelete_SMA = new Button();
+            textBoxDriver_SMA = new TextBox();
+            textBoxSalary_SMA = new TextBox();
+            textBoxSpeed_SMA = new TextBox();
+            textBoxState_SMA = new TextBox();
+            textBoxBrand_SMA = new TextBox();
+            textBoxNum_SMA = new TextBox();
+            label7 = new Label();
+            label6 = new Label();
+            label5 = new Label();
+            label4 = new Label();
+            label3 = new Label();
+            label2 = new Label();
+            toolTip1 = new ToolTip(components);
+            label9 = new Label();
+            label10 = new Label();
+            label11 = new Label();
+            label12 = new Label();
+            label13 = new Label();
+            label14 = new Label();
+            textBoxExperience_SMA = new TextBox();
+            textBoxDistance_SMA = new TextBox();
+            textBoxCargo_SMA = new TextBox();
+            textBoxFuel_SMA = new TextBox();
+            textBoxLocation_SMA = new TextBox();
+            textBoxCapacity_SMA = new TextBox();
             menuStripMain_SMA.SuspendLayout();
             toolStrip1.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -67,6 +97,7 @@
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)chartData_SMA).BeginInit();
+            groupBox4.SuspendLayout();
             SuspendLayout();
             // 
             // menuStripMain_SMA
@@ -235,14 +266,14 @@
             groupBox1.Controls.Add(dataGridViewData_SMA);
             groupBox1.Location = new Point(12, 70);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(917, 538);
+            groupBox1.Size = new Size(917, 327);
             groupBox1.TabIndex = 2;
             groupBox1.TabStop = false;
             groupBox1.Text = "Список автомобилей";
             // 
             // textBoxFilter_SMA
             // 
-            textBoxFilter_SMA.Location = new Point(201, 46);
+            textBoxFilter_SMA.Location = new Point(200, 30);
             textBoxFilter_SMA.Name = "textBoxFilter_SMA";
             textBoxFilter_SMA.Size = new Size(221, 31);
             textBoxFilter_SMA.TabIndex = 2;
@@ -250,7 +281,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(23, 46);
+            label1.Location = new Point(24, 33);
             label1.Name = "label1";
             label1.Size = new Size(157, 25);
             label1.TabIndex = 1;
@@ -262,13 +293,13 @@
             dataGridViewData_SMA.AllowUserToDeleteRows = false;
             dataGridViewData_SMA.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridViewData_SMA.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewData_SMA.Location = new Point(0, 87);
+            dataGridViewData_SMA.Location = new Point(0, 67);
             dataGridViewData_SMA.Name = "dataGridViewData_SMA";
-            dataGridViewData_SMA.ReadOnly = true;
             dataGridViewData_SMA.RowHeadersVisible = false;
             dataGridViewData_SMA.RowHeadersWidth = 62;
-            dataGridViewData_SMA.Size = new Size(917, 445);
+            dataGridViewData_SMA.Size = new Size(917, 253);
             dataGridViewData_SMA.TabIndex = 0;
+            dataGridViewData_SMA.SelectionChanged += dataGridViewData_SMA_SelectionChanged;
             // 
             // groupBox2
             // 
@@ -295,7 +326,7 @@
             groupBox3.Controls.Add(chartData_SMA);
             groupBox3.Location = new Point(935, 227);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(432, 375);
+            groupBox3.Size = new Size(432, 381);
             groupBox3.TabIndex = 4;
             groupBox3.TabStop = false;
             groupBox3.Text = "Гистограмма по маркам";
@@ -310,7 +341,7 @@
             series2.ChartArea = "ChartArea1";
             series2.Name = "Series1";
             chartData_SMA.Series.Add(series2);
-            chartData_SMA.Size = new Size(410, 339);
+            chartData_SMA.Size = new Size(410, 345);
             chartData_SMA.TabIndex = 0;
             chartData_SMA.Text = "chart1";
             title2.Name = "Title1";
@@ -321,11 +352,273 @@
             // 
             openFileDialog1.FileName = "openFileDialog1";
             // 
+            // groupBox4
+            // 
+            groupBox4.Controls.Add(textBoxCapacity_SMA);
+            groupBox4.Controls.Add(textBoxLocation_SMA);
+            groupBox4.Controls.Add(textBoxFuel_SMA);
+            groupBox4.Controls.Add(textBoxCargo_SMA);
+            groupBox4.Controls.Add(textBoxDistance_SMA);
+            groupBox4.Controls.Add(textBoxExperience_SMA);
+            groupBox4.Controls.Add(label9);
+            groupBox4.Controls.Add(label10);
+            groupBox4.Controls.Add(label11);
+            groupBox4.Controls.Add(label12);
+            groupBox4.Controls.Add(label13);
+            groupBox4.Controls.Add(label14);
+            groupBox4.Controls.Add(buttonAdd_SMA);
+            groupBox4.Controls.Add(buttonUpdate_SMA);
+            groupBox4.Controls.Add(buttonDelete_SMA);
+            groupBox4.Controls.Add(textBoxDriver_SMA);
+            groupBox4.Controls.Add(textBoxSalary_SMA);
+            groupBox4.Controls.Add(textBoxSpeed_SMA);
+            groupBox4.Controls.Add(textBoxState_SMA);
+            groupBox4.Controls.Add(textBoxBrand_SMA);
+            groupBox4.Controls.Add(textBoxNum_SMA);
+            groupBox4.Controls.Add(label7);
+            groupBox4.Controls.Add(label6);
+            groupBox4.Controls.Add(label5);
+            groupBox4.Controls.Add(label4);
+            groupBox4.Controls.Add(label3);
+            groupBox4.Controls.Add(label2);
+            groupBox4.Location = new Point(12, 396);
+            groupBox4.Name = "groupBox4";
+            groupBox4.Size = new Size(917, 206);
+            groupBox4.TabIndex = 5;
+            groupBox4.TabStop = false;
+            groupBox4.Text = "Редактирование";
+            // 
+            // buttonAdd_SMA
+            // 
+            buttonAdd_SMA.Location = new Point(788, 18);
+            buttonAdd_SMA.Name = "buttonAdd_SMA";
+            buttonAdd_SMA.Size = new Size(112, 34);
+            buttonAdd_SMA.TabIndex = 14;
+            buttonAdd_SMA.Text = "Добавить";
+            toolTip1.SetToolTip(buttonAdd_SMA, "Добавить новую запись в таблицу");
+            buttonAdd_SMA.UseVisualStyleBackColor = true;
+            buttonAdd_SMA.Click += buttonAdd_SMA_Click;
+            // 
+            // buttonUpdate_SMA
+            // 
+            buttonUpdate_SMA.Location = new Point(788, 58);
+            buttonUpdate_SMA.Name = "buttonUpdate_SMA";
+            buttonUpdate_SMA.Size = new Size(112, 34);
+            buttonUpdate_SMA.TabIndex = 13;
+            buttonUpdate_SMA.Text = "Изменить";
+            toolTip1.SetToolTip(buttonUpdate_SMA, "Изменить данные в выбранной строке");
+            buttonUpdate_SMA.UseVisualStyleBackColor = true;
+            buttonUpdate_SMA.Click += buttonUpdate_SMA_Click;
+            // 
+            // buttonDelete_SMA
+            // 
+            buttonDelete_SMA.Location = new Point(788, 98);
+            buttonDelete_SMA.Name = "buttonDelete_SMA";
+            buttonDelete_SMA.Size = new Size(112, 34);
+            buttonDelete_SMA.TabIndex = 12;
+            buttonDelete_SMA.Text = "Удалить";
+            toolTip1.SetToolTip(buttonDelete_SMA, "Удалить выбранную строку из таблицы");
+            buttonDelete_SMA.UseVisualStyleBackColor = true;
+            buttonDelete_SMA.Click += buttonDelete_SMA_Click;
+            // 
+            // textBoxDriver_SMA
+            // 
+            textBoxDriver_SMA.Location = new Point(611, 27);
+            textBoxDriver_SMA.Name = "textBoxDriver_SMA";
+            textBoxDriver_SMA.Size = new Size(150, 31);
+            textBoxDriver_SMA.TabIndex = 11;
+            // 
+            // textBoxSalary_SMA
+            // 
+            textBoxSalary_SMA.Location = new Point(611, 77);
+            textBoxSalary_SMA.Name = "textBoxSalary_SMA";
+            textBoxSalary_SMA.Size = new Size(150, 31);
+            textBoxSalary_SMA.TabIndex = 10;
+            // 
+            // textBoxSpeed_SMA
+            // 
+            textBoxSpeed_SMA.Location = new Point(371, 77);
+            textBoxSpeed_SMA.Name = "textBoxSpeed_SMA";
+            textBoxSpeed_SMA.Size = new Size(132, 31);
+            textBoxSpeed_SMA.TabIndex = 9;
+            // 
+            // textBoxState_SMA
+            // 
+            textBoxState_SMA.Location = new Point(371, 27);
+            textBoxState_SMA.Name = "textBoxState_SMA";
+            textBoxState_SMA.Size = new Size(132, 31);
+            textBoxState_SMA.TabIndex = 8;
+            // 
+            // textBoxBrand_SMA
+            // 
+            textBoxBrand_SMA.Location = new Point(121, 77);
+            textBoxBrand_SMA.Name = "textBoxBrand_SMA";
+            textBoxBrand_SMA.Size = new Size(131, 31);
+            textBoxBrand_SMA.TabIndex = 7;
+            // 
+            // textBoxNum_SMA
+            // 
+            textBoxNum_SMA.Location = new Point(153, 27);
+            textBoxNum_SMA.Name = "textBoxNum_SMA";
+            textBoxNum_SMA.Size = new Size(99, 31);
+            textBoxNum_SMA.TabIndex = 6;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(518, 80);
+            label7.Name = "label7";
+            label7.Size = new Size(63, 25);
+            label7.TabIndex = 5;
+            label7.Text = "Оклад";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(518, 27);
+            label6.Name = "label6";
+            label6.Size = new Size(87, 25);
+            label6.TabIndex = 4;
+            label6.Text = "Водитель";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(267, 80);
+            label5.Name = "label5";
+            label5.Size = new Size(89, 25);
+            label5.TabIndex = 3;
+            label5.Text = "Скорость";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(267, 30);
+            label4.Name = "label4";
+            label4.Size = new Size(98, 25);
+            label4.TabIndex = 2;
+            label4.Text = "Состояние";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(6, 80);
+            label3.Name = "label3";
+            label3.Size = new Size(66, 25);
+            label3.TabIndex = 1;
+            label3.Text = "Марка";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(6, 30);
+            label2.Name = "label2";
+            label2.Size = new Size(141, 25);
+            label2.TabIndex = 0;
+            label2.Text = "Номерной знак";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(6, 132);
+            label9.Name = "label9";
+            label9.Size = new Size(52, 25);
+            label9.TabIndex = 7;
+            label9.Text = "Стаж";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(6, 181);
+            label10.Name = "label10";
+            label10.Size = new Size(103, 25);
+            label10.TabIndex = 8;
+            label10.Text = "Расстояние";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Location = new Point(267, 132);
+            label11.Name = "label11";
+            label11.Size = new Size(111, 25);
+            label11.TabIndex = 9;
+            label11.Text = "Масса груза";
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Location = new Point(267, 181);
+            label12.Name = "label12";
+            label12.Size = new Size(139, 25);
+            label12.TabIndex = 10;
+            label12.Text = "Расход топлива";
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Location = new Point(518, 132);
+            label13.Name = "label13";
+            label13.Size = new Size(162, 25);
+            label13.TabIndex = 11;
+            label13.Text = "Местонахождение";
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Location = new Point(518, 181);
+            label14.Name = "label14";
+            label14.Size = new Size(168, 25);
+            label14.TabIndex = 12;
+            label14.Text = "Грузоподъемность";
+            // 
+            // textBoxExperience_SMA
+            // 
+            textBoxExperience_SMA.Location = new Point(102, 132);
+            textBoxExperience_SMA.Name = "textBoxExperience_SMA";
+            textBoxExperience_SMA.Size = new Size(150, 31);
+            textBoxExperience_SMA.TabIndex = 15;
+            // 
+            // textBoxDistance_SMA
+            // 
+            textBoxDistance_SMA.Location = new Point(121, 178);
+            textBoxDistance_SMA.Name = "textBoxDistance_SMA";
+            textBoxDistance_SMA.Size = new Size(131, 31);
+            textBoxDistance_SMA.TabIndex = 16;
+            // 
+            // textBoxCargo_SMA
+            // 
+            textBoxCargo_SMA.Location = new Point(375, 132);
+            textBoxCargo_SMA.Name = "textBoxCargo_SMA";
+            textBoxCargo_SMA.Size = new Size(137, 31);
+            textBoxCargo_SMA.TabIndex = 17;
+            // 
+            // textBoxFuel_SMA
+            // 
+            textBoxFuel_SMA.Location = new Point(410, 178);
+            textBoxFuel_SMA.Name = "textBoxFuel_SMA";
+            textBoxFuel_SMA.Size = new Size(93, 31);
+            textBoxFuel_SMA.TabIndex = 18;
+            // 
+            // textBoxLocation_SMA
+            // 
+            textBoxLocation_SMA.Location = new Point(692, 131);
+            textBoxLocation_SMA.Name = "textBoxLocation_SMA";
+            textBoxLocation_SMA.Size = new Size(150, 31);
+            textBoxLocation_SMA.TabIndex = 19;
+            // 
+            // textBoxCapacity_SMA
+            // 
+            textBoxCapacity_SMA.Location = new Point(692, 178);
+            textBoxCapacity_SMA.Name = "textBoxCapacity_SMA";
+            textBoxCapacity_SMA.Size = new Size(150, 31);
+            textBoxCapacity_SMA.TabIndex = 20;
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1367, 644);
+            Controls.Add(groupBox4);
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
@@ -347,6 +640,8 @@
             groupBox2.PerformLayout();
             groupBox3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)chartData_SMA).EndInit();
+            groupBox4.ResumeLayout(false);
+            groupBox4.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -381,5 +676,34 @@
         private Label label1;
         private OpenFileDialog openFileDialog1;
         private SaveFileDialog saveFileDialog1;
+        private GroupBox groupBox4;
+        private TextBox textBoxBrand_SMA;
+        private TextBox textBoxNum_SMA;
+        private Label label7;
+        private Label label6;
+        private Label label5;
+        private Label label4;
+        private Label label3;
+        private Label label2;
+        private TextBox textBoxDriver_SMA;
+        private TextBox textBoxSalary_SMA;
+        private TextBox textBoxSpeed_SMA;
+        private TextBox textBoxState_SMA;
+        private Button buttonAdd_SMA;
+        private Button buttonUpdate_SMA;
+        private Button buttonDelete_SMA;
+        private ToolTip toolTip1;
+        private Label label9;
+        private Label label10;
+        private Label label11;
+        private Label label12;
+        private Label label13;
+        private Label label14;
+        private TextBox textBoxCapacity_SMA;
+        private TextBox textBoxLocation_SMA;
+        private TextBox textBoxFuel_SMA;
+        private TextBox textBoxCargo_SMA;
+        private TextBox textBoxDistance_SMA;
+        private TextBox textBoxExperience_SMA;
     }
 }

@@ -25,7 +25,21 @@ namespace Tyuiu.StryzhakMA.Sprint7.Project.V8
                     currentTable = ds.LoadData(currentPath);
                     filteredTable = null;
                     dataGridViewData_SMA.DataSource = currentTable;
+                    dataGridViewData_SMA.ClearSelection();
+                    dataGridViewData_SMA.CurrentCell = null;
+                    textBoxNum_SMA.Text = "";
+                    textBoxBrand_SMA.Text = "";
+                    textBoxState_SMA.Text = "";
+                    textBoxSpeed_SMA.Text = "";
+                    textBoxDriver_SMA.Text = "";
+                    textBoxSalary_SMA.Text = "";
                     textBoxFilter_SMA.Text = "";
+                    textBoxLocation_SMA.Text = "";
+                    textBoxCapacity_SMA.Text = "";
+                    textBoxFuel_SMA.Text = "";
+                    textBoxExperience_SMA.Text = "";
+                    textBoxDistance_SMA.Text = "";
+                    textBoxCargo_SMA.Text = "";
                     textBoxOutPutResult_SMA.Text = "";
                     chartData_SMA.Series[0].Points.Clear();
                 }
@@ -107,6 +121,78 @@ namespace Tyuiu.StryzhakMA.Sprint7.Project.V8
                            "Загрузка данных из CSV, фильтр по марке, сортировка по скорости, " +
                            "статистика и гистограмма по маркам.\nВыполнила: Стрыжак М.А.",
                            "О программе");
+        }
+
+        private void dataGridViewData_SMA_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dataGridViewData_SMA.CurrentRow == null) return;
+            DataGridViewRow row = dataGridViewData_SMA.CurrentRow;
+
+            textBoxNum_SMA.Text = row.Cells["НомернойЗнак"]?.Value?.ToString() ?? "";
+            textBoxBrand_SMA.Text = row.Cells["Марка"]?.Value?.ToString() ?? "";
+            textBoxState_SMA.Text = row.Cells["Состояние"]?.Value?.ToString() ?? "";
+            textBoxLocation_SMA.Text = row.Cells["Местонахождение"]?.Value?.ToString() ?? "";
+            textBoxSpeed_SMA.Text = row.Cells["Скорость"]?.Value?.ToString() ?? "";
+            textBoxCapacity_SMA.Text = row.Cells["Грузоподъемность"]?.Value?.ToString() ?? "";
+            textBoxFuel_SMA.Text = row.Cells["РасходТоплива"]?.Value?.ToString() ?? "";
+            textBoxDriver_SMA.Text = row.Cells["Водитель"]?.Value?.ToString() ?? "";
+            textBoxExperience_SMA.Text = row.Cells["Стаж"]?.Value?.ToString() ?? "";
+            textBoxSalary_SMA.Text = row.Cells["Оклад"]?.Value?.ToString() ?? "";
+            textBoxDistance_SMA.Text = row.Cells["Расстояние"]?.Value?.ToString() ?? "";
+            textBoxCargo_SMA.Text = row.Cells["МассаГруза"]?.Value?.ToString() ?? "";
+        }
+
+        private void buttonAdd_SMA_Click(object sender, EventArgs e)
+        {
+            if (currentTable == null) return;
+
+            DataRow newRow = currentTable.NewRow();
+            newRow["НомернойЗнак"] = textBoxNum_SMA.Text;
+            newRow["Марка"] = textBoxBrand_SMA.Text;
+            newRow["Состояние"] = textBoxState_SMA.Text;
+            newRow["Местонахождение"] = textBoxLocation_SMA.Text;
+            newRow["Скорость"] = textBoxSpeed_SMA.Text;
+            newRow["Грузоподъемность"] = textBoxCapacity_SMA.Text;
+            newRow["РасходТоплива"] = textBoxFuel_SMA.Text;
+            newRow["Водитель"] = textBoxDriver_SMA.Text;
+            newRow["Стаж"] = textBoxExperience_SMA.Text;
+            newRow["Оклад"] = textBoxSalary_SMA.Text;
+            newRow["Расстояние"] = textBoxDistance_SMA.Text;
+            newRow["МассаГруза"] = textBoxCargo_SMA.Text;
+
+            currentTable.Rows.Add(newRow);
+            dataGridViewData_SMA.DataSource = currentTable;
+            dataGridViewData_SMA.ClearSelection();
+            dataGridViewData_SMA.CurrentCell = null;
+        }
+
+        private void buttonUpdate_SMA_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewData_SMA.CurrentRow == null || currentTable == null) return;
+            int index = dataGridViewData_SMA.CurrentRow.Index;
+
+            currentTable.Rows[index]["НомернойЗнак"] = textBoxNum_SMA.Text;
+            currentTable.Rows[index]["Марка"] = textBoxBrand_SMA.Text;
+            currentTable.Rows[index]["Состояние"] = textBoxState_SMA.Text;
+            currentTable.Rows[index]["Местонахождение"] = textBoxLocation_SMA.Text;
+            currentTable.Rows[index]["Скорость"] = textBoxSpeed_SMA.Text;
+            currentTable.Rows[index]["Грузоподъемность"] = textBoxCapacity_SMA.Text;
+            currentTable.Rows[index]["РасходТоплива"] = textBoxFuel_SMA.Text;
+            currentTable.Rows[index]["Водитель"] = textBoxDriver_SMA.Text;
+            currentTable.Rows[index]["Стаж"] = textBoxExperience_SMA.Text;
+            currentTable.Rows[index]["Оклад"] = textBoxSalary_SMA.Text;
+            currentTable.Rows[index]["Расстояние"] = textBoxDistance_SMA.Text;
+            currentTable.Rows[index]["МассаГруза"] = textBoxCargo_SMA.Text;
+
+            dataGridViewData_SMA.DataSource = currentTable;
+        }
+
+        private void buttonDelete_SMA_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewData_SMA.CurrentRow == null || currentTable == null) return;
+            int index = dataGridViewData_SMA.CurrentRow.Index;
+            currentTable.Rows.RemoveAt(index);
+            dataGridViewData_SMA.DataSource = currentTable;
         }
     }
 }
