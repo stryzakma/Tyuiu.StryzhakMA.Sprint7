@@ -141,7 +141,7 @@ namespace Tyuiu.StryzhakMA.Sprint7.Project.V8.Lib
             return res;
         }
 
-        public DataTable GetBrandStats(DataTable dt)
+        public DataTable GetBrandDone(DataTable dt)
         {
             DataTable stats = new DataTable();
             stats.Columns.Add("Марка");

@@ -1,4 +1,5 @@
 using System.Data;
+using System.Windows.Forms.DataVisualization.Charting;
 using Tyuiu.StryzhakMA.Sprint7.Project.V8.Lib;
 
 namespace Tyuiu.StryzhakMA.Sprint7.Project.V8
@@ -107,12 +108,30 @@ namespace Tyuiu.StryzhakMA.Sprint7.Project.V8
                 "Минимальная скорость: " + min + Environment.NewLine +
                 "Максимальная скорость: " + max;
 
-            chartData_SMA.Series[0].Points.Clear();
-            DataTable stats = ds.GetBrandStats(source);
+            DataTable stats = ds.GetBrandDone(source);
+
+            chartData_SMA.Series.Clear();
+            chartData_SMA.Legends.Clear();
+
+            var area = chartData_SMA.ChartAreas[0];
+            area.AxisX.Interval = 1;
+            area.AxisX.LabelStyle.Interval = 1;
+            area.AxisX.Minimum = double.NaN;
+            area.AxisX.Maximum = double.NaN;
+
+            var series = new Series("Количество");
+            series.ChartType = SeriesChartType.Column;
+            series.ChartArea = area.Name;
+            series.IsXValueIndexed = true;
+
             foreach (DataRow row in stats.Rows)
             {
-                chartData_SMA.Series[0].Points.AddXY(row["Марка"].ToString(), Convert.ToInt32(row["Количество"]));
+                string brand = row["Марка"].ToString();
+                int qty = Convert.ToInt32(row["Количество"]);
+                series.Points.AddXY(brand, qty);
             }
+
+            chartData_SMA.Series.Add(series);
         }
 
         private void toolStripButtonInfo_SMA_Click(object sender, EventArgs e)
